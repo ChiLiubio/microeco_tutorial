@@ -15,14 +15,14 @@ Prior to exploring the specific usage of each class, we first introduce a few cr
 
 This is a rough framework for users to fast understand the design of microeco package. 
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/microeco_framework.png")
 ```
 
 The stored 'Functions' and 'Data' represent that the user can access those functions or data in R6 object using $ operator 
 as shown in the figure. An example is the function `dataset$cal_alphadiv()` and its return result `dataset$alpha_diversity`.
 The dataset is a microtable object.
-The return of functions is generally named with the prefix 'res_' to make users easily find them when using Rstudio and the keyboard shortcuts (Tab).
+The return of functions is generally named with the prefix 'res_' to make users easily find them when using RStudio and the keyboard shortcuts (Tab).
 Except for microtable class, the transformed data in created object is generally named with the prefix 'data_'.
 
 
@@ -87,7 +87,7 @@ Error in test$cal_network(network_method = "SpiecEasi"): SpiecEasi package is no
 <br>
 The reason is that network construction with 'SpiecEasi' method requires SpiecEasi package to be installed. 
 This package is deposited in GitHub and can not be installed automatically.
-In addition, we donot put some packages released in CRAN and Bioconductor on the "Imports" part of microeco package.
+In addition, we do not put some packages released in CRAN and Bioconductor on the "Imports" part of microeco package.
 
 
 The solutions:
@@ -97,6 +97,8 @@ The solutions:
 2. Install all the packages in advance. 
 This is recommended if the user is interested in most of the methods and want to run a large number of examples in this tutorial.
 If so, please read all of the following sections and install these packages.
+
+If installing these additional packages is not an option, the [MecoToolkit](https://mecotoolkit.com/) desktop app ships with its own runtime and the dependencies of the bundled methods, so the same analyses can be run without configuring an R environment.
 
 
 ### CRAN packages
@@ -184,7 +186,7 @@ You can download Gephi and learn how to use it from https://gephi.org/users/down
 
 
 ### Tax4Fun2
-Tax4Fun2 is an R package for the the prediction of functional profiles and functional gene redundancies of prokaryotic communities [@Wemheuer_Tax4Fun2_2020].
+Tax4Fun2 is an R package for the prediction of functional profiles and functional gene redundancies of prokaryotic communities [@Wemheuer_Tax4Fun2_2020].
 It has higher accuracies than PICRUSt and Tax4Fun. The Tax4Fun2 approach implemented in microeco is a little different from the original package.
 Using Tax4Fun2 approach require the representative fasta file.
 The user do not need to install Tax4Fun2 R package again.
@@ -245,22 +247,26 @@ Of course, the user can also directly modify the class and reload them to use.
 Any contribution of a modified class is appreciated via Github-Pull requests (https://github.com/ChiLiubio/microeco_tutorial/pulls) or Email (liuchi0426@126.com).
 
 
-## Rstudio
+## RStudio
 The modular design of help documentation can facilitate the document viewing. 
 However, in Rtudio, there may be instances where the links fail to navigate properly. 
 In such cases, the issue can be resolved by reopening a document window, as illustrated in the figure below.
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/Rstudio_link_redirection.jpg")
 ```
 
-## MecoToolkit
+## [MecoToolkit](https://mecotoolkit.com/) app
 
-The [MecoToolkit](https://mecotoolkit.com/) app has been released for interactive microbiome data analysis on the local computer (https://mecotoolkit.com/). 
-MecoToolkit brings the complete microbiome downstream analysis workflow into one interactive app, based on the R packages microeco, file2meco, and others. 
-Import and analyse 16S / ITS / metagenomic / metabolomic / transcriptomic data through a point-and-click interface — no programming required.
-Install the app to access all its features, along with other microbiome analysis methods not covered in microeco package. 
-No package/resource configuration is required.
+The [MecoToolkit](https://mecotoolkit.com/) app brings the complete microbiome downstream analysis workflow into one interactive desktop application, built on the same analytical kernel as microeco, file2meco and related packages. It is available from https://mecotoolkit.com/ and runs locally on Windows.
+
+* **One kernel, three entry points** -- the same methods can be called from R code, selected in the desktop interface, or invoked through an agent skill; the numerical results are identical.
+* **Five omics in one workspace** -- microbiome, metabolomics, transcriptomics, metagenomics and multi-omics integration, with a shared dataset browser and modules grouped by data type.
+* **No environment setup** -- the installer bundles the R runtime and the dependencies of the bundled methods, so no package installation or PATH configuration is needed.
+* **Reproducible output** -- tables and figures can be written together with the equivalent R code and the parameters used; all plots are built with ggplot2 and can be exported at 300 DPI.
+* **Data stays local** -- import, computation and plotting all happen on the user's computer, which is convenient for unpublished or collaborative datasets.
+
+A few analyses are implemented only in [MecoToolkit](https://mecotoolkit.com/) (for example FAPROTAX2, see the functional prediction section), while others are optimized for speed there; the R package remains the primary source of the underlying methods.
 
 
 

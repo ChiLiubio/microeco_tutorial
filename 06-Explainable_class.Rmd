@@ -59,7 +59,7 @@ for(i in colnames(t1$data_env)){
 }
 plot(gridExtra::arrangeGrob(grobs = tmp, ncol = 3))
 ```
-```{r, out.width = "750px", fig.align="center", echo = FALSE}
+```{r, out.width = "75%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_diff_all.png")
 ```
 
@@ -70,7 +70,7 @@ t1$cal_diff(group = "Type", by_group = "Group", method = "anova")
 t1$plot_diff(measure = "pH", add_sig_text_size = 5)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_diff_bygroup.png")
 ```
 
@@ -80,7 +80,7 @@ Then we show the autocorrelations among variables.
 # require GGally package to be installed
 t1$cal_autocor()
 ```
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_autocor1.png")
 ```
 
@@ -89,7 +89,7 @@ For different groups, please use group parameter to show the distributions of va
 ```{r, echo = TRUE, eval = FALSE}
 t1$cal_autocor(group = "Group")
 ```
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_autocor_group.png")
 ```
 
@@ -108,7 +108,7 @@ t1$trans_ordination(adjust_arrow_length = TRUE, max_perc_env = 1.5)
 t1$plot_ordination(plot_color = "Group")
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_rda_dbrda.png")
 ```
 
@@ -131,7 +131,7 @@ t1$trans_ordination(show_taxa = 10, adjust_arrow_length = TRUE, max_perc_env = 1
 t1$plot_ordination(plot_color = "Group")
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_rda_genus.png")
 ```
 
@@ -175,7 +175,7 @@ please see another example (https://chiliubio.github.io/microeco_tutorial/other-
 
 The correlations between environmental variables and taxa are important in analyzing and inferring the factors affecting community structure.
 Let's first perform a correlation heatmap using relative abundance data at Genus level with the `cal_cor` function.
-The parameter `partial` controls wheter conduct partial correlation.
+The parameter `partial` controls whether to conduct partial correlation.
 The parameter `p_adjust_type` can control the p value adjustment type. 
 
 ```{r, echo = TRUE}
@@ -196,7 +196,7 @@ There are too many genera.
 We can use the `filter_feature` parameter in `plot_cor` to filter some taxa that do not have any significance < 0.001.
 
 ```{r, echo = TRUE, eval = FALSE}
-# filter genera that donot have at least one ***
+# filter genera that do not have at least one ***
 t1$plot_cor(filter_feature = c("", "*", "**"))
 ```
 
@@ -214,7 +214,7 @@ t1$cal_cor(use_data = "other", p_adjust_method = "fdr", other_taxa = t2$res_diff
 t1$plot_cor()
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_corr_ggplot.png")
 ```
 
@@ -229,7 +229,7 @@ t1$cal_cor(by_group = "Group", use_data = "other", p_adjust_method = "fdr", othe
 t1$plot_cor()
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_corr_ggplot_groups.png")
 ```
 
@@ -246,7 +246,7 @@ t1$cal_cor(add_abund_table = mt_rarefied$alpha_diversity)
 t1$plot_cor(cluster_ggplot = "both")
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_corr_alpha_diversity.png")
 ```
 
@@ -268,7 +268,7 @@ t1$plot_scatterfit(
 	)
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_scatterfit_cor.png")
 ```
 
@@ -285,7 +285,7 @@ t1$plot_scatterfit(
 	) + theme(axis.title = element_text(size = 17))
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_scatterfit_lmgroup.png")
 ```
 
@@ -313,7 +313,7 @@ t2$plot_feature_imp(show_sig_group = TRUE, coord_flip = TRUE, width = 0.6, add_s
 t2$plot_feature_imp(show_sig_group = TRUE, rf_sig_show = "MeanDecreaseGini", coord_flip = TRUE, width = 0.6, add_sig = TRUE)
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_env_classifier_rf_featureimp_sig.png")
 ```
 
@@ -371,7 +371,7 @@ t1$plot_scatterfit(x = "pH", y = tmp, point_size = 3, point_alpha = 0.3,
 
 ## trans_func class
 
-　Ecological researchers are usually interested in the the funtional profiles of microbial communities,
+　Ecological researchers are usually interested in the functional profiles of microbial communities,
 because functional or metabolic data is powerful to explain the structure and dynamics of microbial communities.
 As metagenomic sequencing is complicated and expensive, using amplicon sequencing data to predict functional profiles is an alternative choice. 
 Several software are often used for this goal, such as PICRUSt [@Langille_Predictive_2013], Tax4Fun [@Aßhauer_Tax4Fun_2015] and FAPROTAX [@Louca_High_2016; @Louca_Decoupling_2016].
@@ -382,6 +382,8 @@ We match the taxonomic information of prokaryotes against this database to predi
 The NJC19 database [@Lim_Large_2020] is also available for animal-associated prokaryotic data, such as human gut microbiota.
 We also implement the FUNGuild [@Nguyen_FUNGuild_2016] and FungalTraits [@Polme_FungalTraits_2020] databases to predict the fungal traits.
 The idea identifying prokaryotic traits and functional redundancy was initially inspired by our another study [@Liu_Microbial_2022].
+
+In addition to the original FAPROTAX database described above, the [MecoToolkit](https://mecotoolkit.com/) desktop app provides FAPROTAX2 [@Porch_FAPROTAX2_2026], a major revision that is not implemented as a function in the microeco R package. FAPROTAX2-db contains experimentally validated presence and absence records for more than 15,600 cultivated bacteria and archaea across 101 ecological functions; absence evidence is used together with presence evidence in a hidden-state prediction step. When taxonomy is resolved only to genus level, representative sequences can additionally be placed on a reference 16S phylogeny, which is often more reliable than database lookup alone. The app also offers FUNGuild and Tax4Fun2 in the same functional-prediction module. As with the original FAPROTAX, the output is a prediction, not a direct measurement of function.
 
 
 ### Example
@@ -429,7 +431,7 @@ t2$trans_func_FR()
 t2$plot_func_FR()
 ```
 
-The function `cal_func_FR_comm` can be used to calculate overall FR of a community based on the the result of each function from `cal_func_FR` function. 
+The function `cal_func_FR_comm` can be used to calculate overall FR of a community based on the result of each function from `cal_func_FR` function.
 The result is the geometric mean of FR of all functions in a community.
 
 ```{r, echo = TRUE, eval = FALSE}
@@ -443,8 +445,8 @@ Then we take another example to show the FR for each trait in network modules.
 
 ```{r, echo = TRUE, eval = FALSE}
 # construct a network for the example
-network <- trans_network$new(dataset = mt, cal_cor = "base", taxa_level = "OTU", filter_thres = 0.0001, cor_method = "spearman")
-network$cal_network(p_thres = 0.01, COR_cut = 0.7)
+network <- trans_network$new(dataset = mt, taxa_level = "OTU", filter_thres = 0.0001, cor_method = "spearman")
+network$cal_network(COR_p_thres = 0.01, COR_cut = 0.7)
 network$cal_module()
 # convert module info to microtable object
 meco_module <- network$trans_comm(use_col = "module")
@@ -453,7 +455,7 @@ meco_module_func$cal_func(prok_database = "FAPROTAX")
 meco_module_func$cal_func_FR(abundance_weighted = FALSE, perc = TRUE)
 meco_module_func$plot_func_FR(order_x = paste0("M", 1:10))
 ```
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_func_perc_module.png")
 ```
 
@@ -468,11 +470,11 @@ Then we try to correlate the FR data in `res_func_FR` to environmental variables
 
 ```{r, echo = TRUE, eval = FALSE}
 t3 <- trans_env$new(dataset = mt, add_data = env_data_16S[, 4:11])
-t3$cal_cor(add_abund_table = t2$res_func_FR, cor_method = "spearman")
+t3$cal_cor(add_abund_table = t2$res_func_FR, method = "spearman")
 t3$plot_cor(cluster_ggplot = "both")
 ```
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_func_perc_corr.png")
 ```
 
@@ -525,7 +527,7 @@ tmp <- trans_abund$new(func_mt, taxrank = "Level.1", groupmean = "Group")
 tmp$plot_bar(legend_text_italic = FALSE)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_bar_tax4fun1.png")
 ```
 
@@ -536,7 +538,7 @@ tmp <- trans_diff$new(dataset = func_mt, method = "lefse", group = "Group", alph
 tmp$plot_diff_bar(threshold = 3, width = 0.7)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_lefse_bar_tax4fun.png")
 ```
 
@@ -553,6 +555,21 @@ We have placed PICRUSt2 examples in the file2meco package section (https://chili
   + blast_tool_path parameter in cal_tax4fun2: if the blast tool has been in 'environment variable' of computer, it is ok to use blast_tool_path = NULL 
   + blast version: tax4fun2 require NCBI blast tool. However, some errors often come from the latest versions (https://www.biostars.org/p/413294/). An easy solution is to use previous version (such as v2.5.0).
 
+
+### FAPROTAX2 in [MecoToolkit](https://mecotoolkit.com/)
+
+The short note at the beginning of this class only mentions that FAPROTAX2 exists; because it is easy to miss, the implementation in [MecoToolkit](https://mecotoolkit.com/) is described here in more detail. FAPROTAX2 [@Porch_FAPROTAX2_2026] is not a function of the microeco R package. It is implemented in the desktop app as a separate module under Microbiome -> Functional prediction, next to the FAPROTAX v1 and Tax4Fun2 modules.
+
+The module offers two inference modes:
+
+| Mode | Input | Behaviour |
+| --- | --- | --- |
+| Taxonomy mode (default) | taxonomic assignment table | Places taxa by taxonomy and uses the per-function hidden-state prediction settings from the reference database. This is the fast route and does not require representative sequences. |
+| Sequence mode | taxonomic table plus representative sequences | Aligns the representative sequences, places them by maximum likelihood on a 16S reference tree containing more than 13,500 species, and predicts functions from the neighbourhood of each placement. It is more accurate when taxonomy is only resolved to genus level, but requires a FASTA file and more computation. |
+
+Both modes use the FAPROTAX2-db reference package, which records experimentally validated presence and absence for more than 15,600 cultivated bacteria and archaea across 101 ecological functions. The reference package is downloaded on first use and cached locally; a custom local folder can be supplied instead. At run time the app exposes the normalization method, the hidden-state prediction algorithm (`Markov`, `binomial`, `nearest_neighbor`, `max_parsimony`, or the per-function configuration shipped with the database), the treatment of unknown reference states, and -- in sequence mode -- the placement rate model. For most datasets the default per-function configuration is appropriate.
+
+Results are returned as an ASV/OTU function table, a sample function table, an annotation-probability table and the prediction output; the sample table is the usual function-by-sample matrix ready for downstream statistics and plotting. Tables can be exported as CSV, and the run directory also contains the intermediate files, report and log. As with the original FAPROTAX, these values are predictions extrapolated from cultivated organisms, not direct measurements; check how many functions are actually supported by annotated taxa before downstream testing.
 
 
 ## trans_metab class
@@ -597,7 +614,7 @@ head(test$res_node_table)
 tmp$cal_pathway(db_type = "kegg")
 
 # Perform pathway enrichment analysis for target metabolites using Fisher's exact test
-target <- rownames(soil_metab$data_metab$otu_table)[1:50]
+target <- rownames(soil_metab$otu_table)[1:50]
 tmp$cal_pathway_enrich(target_metabs = target, p_adjust_method = "BH", p_cutoff = 0.05, min_metab_count = 3)
 
 tmp$plot_pathway_enrich()

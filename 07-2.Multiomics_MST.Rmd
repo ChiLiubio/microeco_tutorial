@@ -7,13 +7,14 @@
 The `trans_multiomics` class integrates two or more omics data sets (typically a microbiome `microtable` plus one or more other `microtable` objects such as metabolome or transcriptome) and provides a complete supervised/unsupervised multi-block workflow powered by the `mixOmics` package [@Rohart_mixOmics_2017].
 It wraps the most common `mixOmics` models (`block.splsda`, `block.spls`, `spls`) and adds several analysis layers that are useful in microbiome studies: cross-omics feature extraction and stability, a trans-kingdom correlation network (TkNA-style) with a bridge to the `trans_network` class, mediation analysis (bridging to the `multimedia` package), and exporters for knowledge-driven mechanism tools (MIMOSA2 / AMON / anansi).
 
-```{r, out.width = "750px", fig.align="center", echo = FALSE}
+```{r, out.width = "75%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_multiomics_overview.png")
 ```
 
 As with the other classes of `microeco`, each method returns the object itself (invisibly), so the steps can be chained with `$`, and every intermediate result is kept in the object, for example `data_list`, `model`, `perf_result`, `res_features`, `res_stability`, `res_transkingdom` and `res_mediation`.
 The example below follows the whole pipeline on the two omics data sets shipped with `microeco`: prokaryotic amplicon sequencing and untargeted metabolomics from the same agricultural field experiment.
-All the results shown in this section were checked with microeco 2.4.0 and mixOmics 6.36.0.
+All the results shown in this section were checked with microeco 2.5.0 and mixOmics 6.36.0.
+The numerical outputs (BER, AUC, selected features and runtimes) are examples from that environment; they will vary with the `mixOmics` version, `folds`, `nrepeat`, `seed` and the machine. Treat them as qualitative illustrations rather than fixed expected values.
 
 ### Prerequisites
 
@@ -171,7 +172,7 @@ In practice, **WeightedVote or AveragedPredict** are usually more informative th
 
 `error.rate` is a list with one matrix per block, each giving the error rate of that single block (rows: components, columns: distance metrics).
 It complements the four aggregated strategies above and helps to decide which block carries the classification signal.
-The cross-validation takes about 20 s for `folds = 5, nrepeat = 10` on 60 samples.
+The cross-validation is fast on 60 samples; the exact runtime depends on the machine, `folds` and `nrepeat`.
 
 Always set `seed` for reproducible cross-validation; the value is forwarded to `mixOmics` when supported (>= 6.3.2) and otherwise applied via `set.seed()`.
 
@@ -255,7 +256,7 @@ Notes and pitfalls:
 * `mixOmics` does not provide a tune function for the unsupervised `block.spls`, so `method` must be `"block.splsda"` (which requires `Y`).
 * `folds` must not exceed the smallest class size; with ten samples per group `folds <= 10`.
 * The grid search cost grows multiplicatively with the number of candidate values per block.
-  A 3 x 3 grid with `folds = 5`, `nrepeat = 1` and 60 samples takes ~10 s on a laptop; increase `nrepeat` only when you really need it.
+  A 3 x 3 grid with `folds = 5`, `nrepeat = 1` and 60 samples takes only a few seconds on a typical laptop; increase `nrepeat` only when you really need it.
 
 ### Feature extraction and cross-block correlation
 
@@ -304,7 +305,7 @@ if (is.null(rownames(cm))) {
 colnames(cm) <- sub("_metab$", "", colnames(cm))
 ```
 
-`mixOmics::network` opens a graphics device internally even though no plot is requested, so a stray `Rplots.pdf` may appear in the working directory; it can simply be deleted.
+`mixOmics::network` opens a graphics device internally even though no plot is requested. From microeco 2.5.0, `trans_multiomics` temporarily redirects the default device to a null PDF while the network is computed, so the stray `Rplots.pdf` produced by older releases is no longer written to the working directory.
 
 ### Visualizations
 
@@ -322,11 +323,11 @@ p1b
 `blocks = "average"` plots the consensus components (weighted average across all blocks), which is the standard view to check whether the blocks separate the groups jointly.
 Pick a single block name/index to inspect the within-block projection.
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_plot_samples.png")
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_plot_samples_microb.png")
 ```
 
@@ -344,7 +345,7 @@ head(loadings$metab)  # the loading values
 
 The `block` argument must always be given for the multi-block models; the default `NULL` is not resolved to the first block and raises an error.
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_plot_loadings.png")
 ```
 
@@ -360,7 +361,7 @@ Raising the weight to `1` enforces the link more strongly and usually increases 
 t1$plot_diablo(ncomp = 1)
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_plot_diablo.png")
 ```
 
@@ -379,11 +380,11 @@ t1$plot_circos(comp = 1, cutoff = 0.7)
 The default `cutoff = 0.7` requires that at least some of the selected features are correlated above `0.7`; `mixOmics` stops when the cutoff exceeds the largest value of the similarity matrix.
 Check `range(t1$get_correlation(comp = 1))` (here `-0.85` to `0.78`) and lower the cutoff when the panel is only weakly correlated.
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_plot_cor_network.png")
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_plot_circos.png")
 ```
 
@@ -396,7 +397,7 @@ knitr::include_graphics("Images/tmo_plot_circos.png")
 t1$plot_heatmap(comp = 1)
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_plot_heatmap.png")
 ```
 
@@ -452,7 +453,7 @@ p <- t2$plot_samples(comp = c(1, 2))  # blocks = "average" may fall back to a si
 print(p)
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_plot_samples_spls.png")
 ```
 
@@ -531,7 +532,7 @@ t1$plot_transkingdom(label = "hub")         # only label hubs
 t1$plot_transkingdom(label = "all", layout = "circle")
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tmo_transkingdom.png")
 ```
 
@@ -697,6 +698,8 @@ A practical ladder from data to mechanism for a typical microbe + metabolite stu
 10. **Mediation** with `run_mediation` (requires `multimedia`) to quantify exposure -> mediator -> outcome pathways, optionally restricted to the DIABLO / TkNA-prioritised features.
 11. **Mechanism filtering** with `export_bridge` to feed the candidates into MIMOSA2 / AMON / anansi and retain only biochemically plausible links.
 
+For a point-and-click alternative, the [MecoToolkit](https://mecotoolkit.com/) desktop app provides DIABLO integration, microbe-metabolite association networks and metabolite-origin inference in its multi-omics workspace, using the same underlying methods without requiring an R environment.
+
 ### Key points
 
 * **Block sizes:** `mixOmics::block.splsda` requires at least 2 levels of `Y`; `block.spls` does not use `Y` and needs `indY` (handled by `Y_block` in `run_spls`).
@@ -714,8 +717,17 @@ A practical ladder from data to mechanism for a typical microbe + metabolite stu
 * **Refitting:** a new `run_diablo` replaces the model and invalidates the panels and tables computed from the previous one; refit a copy of the object (`t1$clone(deep = TRUE)`) if both models must be kept.
 * **Unsupervised models:** `plot_circos`, `plot_heatmap` and `plot_diablo` only work on the supervised `block.splsda` model.
 
+### Multi-omics workflows in [MecoToolkit](https://mecotoolkit.com/)
 
+The R workflow above uses `trans_multiomics` and requires the user to assemble each block and write the model code. The [MecoToolkit](https://mecotoolkit.com/) desktop app groups the corresponding point-and-click workflows under Multi-omics Integration, with the datasets, parameters and results kept in the same workspace.
 
+* **Supervised integration** -- DIABLO (`block.splsda`) and sPLS (`block.spls`, `spls`) through the same `trans_multiomics` engine: preprocessing, design setup, model fitting, tuning, cross-validation, performance assessment, feature extraction with stability scores, and the trans-kingdom association network with a bridge to the `trans_network` class.
+* **PLS-PM path modelling** -- partial least squares path modelling for hypothesis-driven causal paths, available as a separate module in the same group.
+* **Microbe-metabolite association** -- joint analysis of a metabolome and a microbiome, including compound name matching and correlation-based associations between microbial taxa and metabolites.
+* **Metabolite origin inference** -- `cal_origin()` matches metabolites against the bundled metorigindb (derived from TidyMass2) and retains only microbial taxa present in the loaded microbiome data; `cal_origin_network()` then builds a directed metabolite-bacteria network in which arrows point from bacteria to putative producers of a metabolite. Pathway annotations from KEGG, MetaCyc and Reactome are available alongside these results.
+* **Reproducibility** -- every result can be exported with the parameters used and the equivalent R code, so a figure made in the app can be reproduced outside it.
+
+These modules are convenient for exploration and for datasets that need several omics blocks, but the statistical assumptions are the same as in the R classes described above; treat the associations as hypotheses to be validated.
 
 
 
@@ -920,7 +932,7 @@ which is very useful to compare the contribution patterns among treatments.
 # the first run with the environment-level result
 t1$plot_mst(use_run = "bulk2rhizo", group_sink = "Group")
 ```
-```{r, out.width = "900px", fig.align="center", echo = FALSE}
+```{r, out.width = "90%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_mst_bulk2rhizo.png")
 ```
 
@@ -936,7 +948,7 @@ as only two paired source samples are used for each sink in the different-source
 ```{r, echo = TRUE, eval = FALSE}
 t1$plot_mst(use_run = "soil2root", group_sink = "Cropping")
 ```
-```{r, out.width = "900px", fig.align="center", echo = FALSE}
+```{r, out.width = "90%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_mst_soil2root.png")
 ```
 
@@ -952,7 +964,7 @@ so this option is more suitable for a small source set, such as the small exampl
 ```{r, echo = TRUE, eval = FALSE}
 t1$plot_mst(use_run = "custom", use_env = FALSE)
 ```
-```{r, out.width = "900px", fig.align="center", echo = FALSE}
+```{r, out.width = "90%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_mst_sample_level.png")
 ```
 

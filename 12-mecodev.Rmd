@@ -2,6 +2,12 @@
 The mecodev package (https://github.com/ChiLiubio/mecodev/) is designed for more extended analysis approaches based on the microeco package.
 
 ## trans_rarefy
+
+> Note: the same class name is also provided by the microeco package (see the Diversity-based class chapter).
+> The version in this section is the mecodev implementation and is kept for backward compatibility.
+> Because both packages export `trans_rarefy`, loading `mecodev` after `microeco` will mask the microeco version;
+> use `mecodev::trans_rarefy` or `microeco::trans_rarefy` explicitly when both packages are loaded.
+
 The class trans_rarefy in mecodev package can be used for the rarefaction and the following plotting to see whether 
 the sequencing depth is enough to cover all the so-called species in the microbial community.
 
@@ -15,13 +21,13 @@ set.seed(123)
 tmp <- microtable$new(sample_table = sample_info_16S, otu_table = otu_table_16S)
 tmp$tidy_dataset()
 # trans_rarefy class
-t1 <- trans_rarefy$new(tmp, alphadiv = "Observed", depth = c(0, 10, 50, 500, 2000, 6000, 10000, 15000, 20000))
+t1 <- mecodev::trans_rarefy$new(tmp, alphadiv = "Observed", depth = c(0, 10, 50, 500, 2000, 6000, 10000, 15000, 20000))
 t1$plot_rarefy(color = "Group", show_point = TRUE, add_fitting = FALSE)
 t1$plot_rarefy(show_point = FALSE, add_fitting = TRUE)
 t1$plot_rarefy(show_samplename = TRUE, color_values = rep("grey70", 100), show_legend = FALSE)
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_trans_rarefy.png")
 ```
 
@@ -41,10 +47,10 @@ The example data 'gut_microb_ts' comes from the article [@Gibbons_twodynamic_201
 
 ```{r, echo = TRUE, eval = FALSE}
 # install the necessary packages
-# For windows system:
-install.packages("doMC", repos = "http://R-Forge.R-project.org")
-# For linux or mac
+# doMC relies on forking and is not supported on Windows.
+# On Linux or macOS:
 install.packages("doMC")
+# On Windows, use a compatible parallel backend (e.g. doParallel), or run the analysis on a Unix-like system.
 # Then install the following packages
 install.packages("lokern")
 install.packages("monomvn")
@@ -57,8 +63,8 @@ library(mecodev)
 # load the example data in mecodev package; the input must be a microtable object
 # There are several strict requirements on the sample_table; see the document of the class.
 data("gut_microb_ts")
-# generally, using filter_thres to filter the taxa with low abundance is crutial
-# there are only 22 taxa in the example data, we use 0
+# generally, using filter_thres to filter the taxa with low abundance is crucial
+# there are only 22 taxa in the example data; we use 0.005 as a mild filter
 t1 <- trans_ts$new(dataset = gut_microb_ts, filter_thres = 0.005)
 # use minimal 30 times for iteration
 t1$cal_biomass(min_iter = 30)
@@ -100,7 +106,7 @@ test1$res_observed
 test1$plot_observed(cor_method = "spearman")
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_gamma_obs.png")
 ```
 
@@ -115,7 +121,7 @@ test1$cal_simulation(ncom = 20, ind_vect = c(200, 1000, 2000))
 test1$plot_simulation(add_fitting = FALSE)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_gamma_simu.png")
 ```
 

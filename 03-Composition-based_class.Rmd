@@ -26,7 +26,7 @@ t1$plot_bar(others_color = "grey70", facet = "Group", xtext_keep = FALSE, legend
 # return a ggplot2 object
 ```
 
-```{r, out.width = "750px", fig.align="center", echo = FALSE}
+```{r, out.width = "75%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_barplot1.png")
 ```
 
@@ -37,7 +37,7 @@ Two or more facets are supported with the facet parameter by providing a vector 
 t1$plot_bar(others_color = "grey70", facet = c("Group", "Type"), xtext_keep = FALSE, legend_text_italic = FALSE, barwidth = 1)
 ```
 
-```{r, out.width = "750px", fig.align="center", echo = FALSE}
+```{r, out.width = "75%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_barplot_facet2.png")
 ```
 
@@ -52,7 +52,7 @@ The alluvial plot is also implemented in the plot_bar function with use_alluvium
 t1 <- trans_abund$new(dataset = mt, taxrank = "Genus", ntaxa = 8)
 # require ggalluvial package
 # use_alluvium = TRUE make the alluvial plot, clustering =TRUE can be used to reorder the samples by clustering
-# bar_type = FALSE can remove 'others'
+# bar_full = FALSE can remove 'Others'
 t1$plot_bar(bar_full = FALSE, use_alluvium = TRUE, clustering = TRUE, xtext_angle = 30, xtext_size = 3, color_values = RColorBrewer::brewer.pal(8, "Set2"))
 ```
 
@@ -70,7 +70,7 @@ g1 <- t1$plot_bar(others_color = "grey70", legend_text_italic = FALSE)
 g1 + theme_classic() + theme(axis.title.y = element_text(size = 18))
 ```
 
-```{r, out.width = "400px", fig.align="center", echo = FALSE}
+```{r, out.width = "40%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_barplot_groupmean.png")
 ```
 
@@ -82,7 +82,7 @@ t1 <- trans_abund$new(dataset = mt, taxrank = "Class", ntaxa = 15)
 t1$plot_box(group = "Group", xtext_angle = 30)
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_boxplot.png")
 ```
 
@@ -96,7 +96,7 @@ g1
 g1 + theme(axis.text.y = element_text(face = 'italic'))
 ```
 
-```{r, out.width = "750px", fig.align="center", echo = FALSE}
+```{r, out.width = "75%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_heatmap.png")
 ```
 
@@ -109,7 +109,7 @@ t1 <- trans_abund$new(dataset = mt, taxrank = "Genus", ntaxa = 5, groupmean = "T
 t1$plot_line(position = position_dodge(0.3), xtext_angle = 0)
 ```
 
-```{r, out.width = "750px", fig.align="center", echo = FALSE}
+```{r, out.width = "75%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_line.png")
 ```
 
@@ -122,7 +122,7 @@ t1$plot_pie(facet_nrow = 1)
 t1$plot_pie(facet_nrow = 1, add_label = TRUE)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_pie.png")
 ```
 
@@ -135,7 +135,7 @@ t1$plot_donut(label = FALSE)
 t1$plot_donut(label = TRUE)
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_donut.png")
 ```
 
@@ -146,7 +146,7 @@ t1 <- trans_abund$new(dataset = mt, taxrank = "Phylum", ntaxa = 8, groupmean = "
 t1$plot_radar(values.radar = c("0%", "25%", "50%"), grid.min = 0, grid.mid = 0.25, grid.max = 0.5)
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_radar.png")
 ```
 
@@ -157,7 +157,7 @@ t1 <- trans_abund$new(dataset = mt, taxrank = "Phylum", ntaxa = 8, groupmean = "
 t1$plot_tern()
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_ternary.png")
 ```
 
@@ -179,7 +179,7 @@ test1 <- trans_abund$new(dataset = mt, taxrank = "Class", ntaxa = 20, show = 0, 
 test1$plot_bar(ggnested = TRUE, high_level_add_other = TRUE, xtext_angle = 30, facet = c("Group", "Type"))
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_barplot_ggnested.png")
 ```
 
@@ -201,7 +201,7 @@ g1
 ggsave("test.png", g1, width = 8, height = 5)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_abund_barplot_groupmean_clustering_flip.png")
 ```
 
@@ -235,7 +235,7 @@ t1 <- trans_venn$new(tmp, ratio = NULL)
 t1$plot_venn()
 ```
 
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_venn_0.png")
 ```
 
@@ -247,7 +247,7 @@ t1$plot_venn()
 # The percentage data is the sequence number/total sequence number
 ```
 
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_venn_1.png")
 ```
 
@@ -262,7 +262,7 @@ t1$plot_venn(petal_plot = TRUE, petal_color = RColorBrewer::brewer.pal(8, "Dark2
 t1$plot_venn(petal_plot = TRUE, petal_center_size = 50, petal_r = 1.5, petal_a = 3, petal_move_xy = 3.8, petal_color_center = "#BEBADA")
 ```
 
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_venn_2.png")
 ```
 
@@ -283,7 +283,7 @@ g1[[1]]
 g1[[2]]
 ```
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_venn_3.png")
 ```
 
@@ -313,7 +313,7 @@ t3$plot_bar(bar_full = FALSE, legend_text_italic = T, xtext_angle = 30, color_va
 ```
 
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_venn_bar.png")
 ```
 
@@ -325,7 +325,7 @@ t3$data_abund$Sample %<>% factor(., levels = unique(.))
 t3$plot_pie(facet_nrow = 3, color_values = c(RColorBrewer::brewer.pal(8, "Dark2"), "grey50"))
 ```
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_venn_pie.png")
 ```
 
@@ -366,8 +366,8 @@ t1$plot_bar(left_width = 0.15, left_bar_fill = "grey50", up_bar_fill = "grey50",
 
 ### Key points
 
-  + ratio parameter: ratio parameter in trans_abund$new control whether and what content appear below the taxa number in venn plot
-  + return data: using trans_venn$new() return data_details and data_summary stored in trans_venn object for further ploting
+  + ratio parameter: ratio parameter in trans_venn$new controls whether and what content appears below the taxa number in venn plot
+  + return data: using trans_venn$new() returns data_details and data_summary stored in the trans_venn object for further plotting
 
 
 

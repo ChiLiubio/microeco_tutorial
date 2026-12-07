@@ -32,7 +32,6 @@ mt200$tidy_dataset()
 
 otu <- mt200$otu_table
 tax <- mt200$tax_table
-si  <- mt200$sample_table
 n_otus <- nrow(otu)
 
 # Relative abundance (mean %)
@@ -57,10 +56,9 @@ importance <- round(importance_raw / max(importance_raw, na.rm = TRUE) * 100, 2)
 niche <- trans_niche$new(mt)$cal_niche_breadth()
 specificity <- 1 - niche$res_niche_breadth[rownames(otu), "Levins_Standardized"]
 
-# network metrics with trans_network class example
+# network connectivity: use the node degree instead of the module-role z score
 net <- trans_network$new(mt, cor_method = "pearson")$cal_network()$get_node_table()
-centrality <- net$res_node_table[rownames(otu), "closeness_centrality"]
-connectivity <- net$res_node_table[rownames(otu), "z"]
+connectivity <- net$res_node_table[rownames(otu), "degree"]
 
 # Habitat
 mt$add_rownames2tax("OTU")
@@ -189,7 +187,7 @@ pviz$add_ring(
   geom                = "bar",
   color_low           = "#F7FBFF",
   color_high          = "#08306B",
-  limits              = c(0, 100),
+  limits              = c(0, 1),
   na_fill             = "grey95",
   legend_title_custom = "Specificity"
 )
@@ -200,7 +198,6 @@ pviz$add_ring(
   geom                = "bar",
   color_low           = "#FFF7EC",
   color_high          = "#7F2704",
-  limits              = c(0, 100),
   na_fill             = "grey95",
   legend_title_custom = "Connectivity"
 )
@@ -279,7 +276,7 @@ pviz$save_plot(
 
 
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/Phylotree_addring.png")
 ```
 
@@ -339,7 +336,7 @@ pviz$save_plot(
 
 
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/Phylotree_addringbatch.png")
 ```
 

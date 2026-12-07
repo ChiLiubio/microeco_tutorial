@@ -8,7 +8,7 @@ We encourage users to contribute some unique, special or helpful examples inspir
 
 The flexibility of the package design can be reflected on many aspects.
 In some cases, it is possible to tactfully handle some particular challenges.
-For example, Dr.Jarrod contribute a cool answer to the question that how to use custom taxa and the order in bar plot by modifying the data inside the object.
+For example, Dr. Jarrod contributed a cool answer to the question of how to use custom taxa and order in a bar plot by modifying the data inside the object.
 This is a discussion topic in microeco Discussions (https://github.com/ChiLiubio/microeco/discussions/45).
 
 
@@ -101,7 +101,7 @@ g1 <- quickcor(t1$data_env, type = "upper", cor.test = TRUE, show.diag = FALSE) 
 g1
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_env_mantel_ggcor.png")
 ```
 
@@ -128,7 +128,7 @@ t1$cal_ordination(method = "PCoA")
 tmp <- t1$res_ordination$scores
 # differential test with trans_env class
 t2 <- trans_env$new(dataset = dataset, add_data = tmp[, 1:2])
-# 'KW_dunn' for non-parametric test
+# anova for the group comparison; 'KW_dunn' is also available for non-parametric test
 t2$cal_diff(group = "Group", method = "anova")
 ```
 
@@ -146,7 +146,7 @@ g <- p1 %>% insert_top(p2, height = 0.2) %>% insert_right(p3, width = 0.2)
 g
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/Other_PCoA_boxplot1.png")
 ```
 
@@ -160,9 +160,11 @@ further control over the coordinate axes should be implemented.
 Here, we manually control the coordinate range.
 
 ```{r, echo = TRUE, eval = FALSE}
-# use 1.4-fold of the scores as axis ranges
-x_lim <- range(tmp[, 1]) * 1.4
-y_lim <- range(tmp[, 2]) * 1.4
+# expand the score ranges by 20% on each side
+x_lim <- range(tmp[, 1])
+x_lim <- x_lim + c(-1, 1) * diff(x_lim) * 0.2
+y_lim <- range(tmp[, 2])
+y_lim <- y_lim + c(-1, 1) * diff(y_lim) * 0.2
 # limit x and y axis without any extension
 p1 <- p1 + scale_y_continuous(limits = y_lim, expand = c(0, 0)) + 
 	scale_x_continuous(limits = x_lim, expand = c(0, 0))
@@ -185,7 +187,7 @@ g
 ggsave("test1.pdf", g, width = 7, height= 6)
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/Other_PCoA_boxplot2.png")
 ```
 
@@ -278,11 +280,11 @@ t2 <- trans_beta$new(dataset = dataset, group = "Group", measure = "betaNRI")
 t2$cal_group_distance()
 # statistical analysis
 t2$cal_group_distance_diff(method = "wilcox")
-g1 <- t2$plot_group_distance(boxplot_add = "mean")
+g1 <- t2$plot_group_distance(add = "mean")
 g1 + geom_hline(yintercept = -2, linetype = 2) + geom_hline(yintercept = 2, linetype = 2)
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_nullmodel_betaNRI_each_dataset.png")
 ```
 

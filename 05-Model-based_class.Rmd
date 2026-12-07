@@ -21,7 +21,7 @@ Given that multiple approaches are available,
 it is feasible to compare the results from different approaches and extract a part of biomarkers with high confidence for a specific dataset.
 
 
-```{r, out.width = "8000px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_diff_demons.png")
 ```
 Note: The methods for invoking `otu_table` are primarily designed for differential abundance analysis of ASVs/OTUs (or Genes). 
@@ -40,11 +40,11 @@ t1 <- trans_diff$new(dataset = mt, method = "lefse", group = "Group", alpha = 0.
 # see t1$res_diff for the result
 # From v0.8.0, threshold is used for the LDA score selection.
 t1$plot_diff_bar(threshold = 4)
-# we show 20 taxa with the highest LDA (log10)
+# we show 30 taxa with the highest LDA (log10)
 t1$plot_diff_bar(use_number = 1:30, width = 0.8, group_order = c("CW", "IW", "TW"))
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_diff_lefse_bar.png")
 ```
 
@@ -71,7 +71,7 @@ t1$plot_diff_abund(plot_type = "barerrorbar", errorbar_addpoint = FALSE, errorba
 t1$plot_diff_abund(plot_type = "ggviolin", coord_flip = FALSE)
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_diff_lefse_abund.png")
 ```
 
@@ -90,14 +90,14 @@ For the tidy_taxonomy examples, please refer to another section (https://chiliub
 t1$plot_diff_cladogram(use_taxa_num = 200, use_feature_num = 50, clade_label_level = 5, group_order = c("CW", "IW", "TW"))
 ```
 
-```{r, out.width = "1000px", fig.align="center", echo = FALSE}
+```{r, out.width = "100%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_diff_lefse_cladogram.png")
 ```
 
 There may be a problem related with the taxonomic labels in the plot.
 When there are too many levels shown, the taxonomic labels can have too much overlap.
 However, if only Phylum labels are indicated, the taxa in the legend with marked letters are too many.
-At this time, taxa can be manually choosed to show like the following operation.
+At this time, taxa can be manually chosen to show like the following operation.
 
 ```{r, echo = TRUE, eval = FALSE}
 # choose some taxa according to the positions in the previous picture; those taxa labels have minimum overlap
@@ -110,7 +110,7 @@ t1$plot_diff_cladogram(use_taxa_num = 200, use_feature_num = 50, select_show_lab
 # Now we can see that more taxa names appear in the tree
 ```
 
-```{r, out.width = "1000px", fig.align="center", echo = FALSE}
+```{r, out.width = "100%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_diff_lefse_cladogram_1.png")
 ```
 
@@ -136,7 +136,7 @@ p <- g1 %>% aplot::insert_right(g2)
 p
 ```
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_diff_rf_diff_abund.png")
 ```
 
@@ -152,7 +152,7 @@ t1$plot_diff_abund()
 t1$plot_diff_abund(y_start = 0.05, y_increase = 0.1)
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_diff_siglabel_wilcox.png")
 ```
 
@@ -161,7 +161,7 @@ t1 <- trans_diff$new(dataset = mt, method = "anova", group = "Group", taxa_level
 t1$plot_diff_abund(coord_flip = F, plot_type = "barerrorbar", errorbar_addpoint = FALSE)
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_diff_siglabel_anova.png")
 ```
 
@@ -297,6 +297,8 @@ t1$plot_diff_bar(color_values = c("#053061", "white", "#A50026"), trans = "log10
 t1$plot_diff_bar(color_values = c("#053061", "white", "#A50026"), trans = "log10", filter_feature = "", ytext_position = "right", cluster_ggplot = "row")
 ```
 
+The [MecoToolkit](https://mecotoolkit.com/) desktop app exposes more than twenty differential-abundance methods in one module, including LEfSe, DESeq2, edgeR, ANCOM-BC2, ALDEx2, Maaslin3 and `glmm_beta`. The available methods are filtered according to the experimental design (two groups, multiple groups, multifactor or repeated measures), and a single formula can drive alpha-diversity, beta-diversity, environmental-factor and differential-abundance tests at once.
+
 ### Key points
 
   + trans_diff\$new: In trans_diff\$new, p_adjust_method = "none" can close the p value adjustment. 
@@ -308,7 +310,8 @@ t1$plot_diff_bar(color_values = c("#053061", "white", "#A50026"), trans = "log10
   + trans_diff\$plot_diff_cladogram: `clade_label_size`, `clade_label_size_add` and `clade_label_size_log` can control the text size all together in the cladogram.
   + trans_diff\$new: from v0.19.0, `transformation` parameter can be employed to transform or normalize relative abundance data based on the mecodev package for
     those methods coming from trans_alpha class ("KW", "KW_dunn", "wilcox", "t.test", "anova", "scheirerRayHare", "betareg", "lme", "glmm"). 
-    For example, `transformation = 'AST'` represents the arc sine square root transformation.
+    For example, `transformation = 'AST'` represents the arc sine square root transformation, `transformation = 'sqrt'` the square root transformation,
+    and `transformation = 'log'` logarithmic transformations (see `trans_norm`).
   + trans_diff\$plot_diff_bar: from v0.19.0, `color_group_map = TRUE` can be added in `plot_diff_bar` function to 
     fix the color in each group when part of groups are not shown in the plot, which is especially useful when multiple approaches or data are needed to run the same step.
 
@@ -320,7 +323,7 @@ t1$plot_diff_bar(color_values = c("#053061", "white", "#A50026"), trans = "log10
 In this part, we describe part of the implemented methods in the trans_network class.
 
 
-```{r, out.width = "8000px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/network_framework.png")
 ```
 
@@ -357,7 +360,7 @@ instead of the `COR_cut` based on the RMT theory [@Deng_Molecular_2012].
 ```{r, echo = TRUE, eval=FALSE}
 # construct network; require igraph package
 t1$cal_network(COR_p_thres = 0.01, COR_optimization = TRUE)
-# use arbitrary coefficient threshold to contruct network
+# use arbitrary coefficient threshold to construct network
 t1$cal_network(COR_p_thres = 0.01, COR_cut = 0.7)
 # return t1$res_network
 ```
@@ -379,14 +382,14 @@ t1$save_network(filepath = "network.gexf")
 
 Then, we plot the network in Gephi and present the node colors according to the partitioned modules.
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/network1_spearman.png")
 ```
 
 Now, we show the node colors with the Phylum information and the edges colors with the positive and negative correlations.
 All the data used has been stored in the network.gexf file, including modules classifications, Phylum information and edge labels.
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/network2_spearman.png")
 ```
 
@@ -438,7 +441,7 @@ Then, let’s plot the node classification in terms of the within-module connect
 t1$plot_taxa_roles(use_type = 1)
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_network_taxa_roles.png")
 ```
 
@@ -447,7 +450,7 @@ knitr::include_graphics("Images/trans_network_taxa_roles.png")
 t1$plot_taxa_roles(use_type = 2)
 ```
 
-```{r, out.width = "800px", fig.align="center", echo = FALSE}
+```{r, out.width = "80%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_network_taxa_roles_2.png")
 ```
 
@@ -470,7 +473,7 @@ t2$cal_cor(add_abund_table = t1$res_eigen)
 t2$plot_cor()
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_network_env_module_eigen.png")
 ```
 
@@ -514,10 +517,10 @@ details on the network visualization in R.
 
 ```{r, echo = TRUE, eval = FALSE}
 # default parameter represents using igraph plot.igraph function
-t2$plot_network()
+t1$plot_network()
 # use ggraph method; require ggraph package
 # If ggraph is not installed; first install it with command: install.packages("ggraph")
-t2$plot_network(method = "ggraph", node_color = "Phylum")
+t1$plot_network(method = "ggraph", node_color = "Phylum")
 # use networkD3 package method for the dynamic network visualization in R
 # If networkD3 is not installed; first install it with command: install.packages("networkD3")
 t1$plot_network(method = "networkD3", node_color = "module")
@@ -555,7 +558,7 @@ t1$plot_sum_links(plot_pos = TRUE, plot_num = 10, color_values = RColorBrewer::b
 t1$plot_sum_links(method = "circlize", transparency = 0.2, annotationTrackHeight = circlize::mm_h(c(5, 5)))
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_network_sum_links.png")
 ```
 
@@ -635,6 +638,14 @@ t1$cal_network(network_method = "beemStatic")
 t1$cal_module(method = "cluster_walktrap")
 ```
 
+### Network construction in [MecoToolkit](https://mecotoolkit.com/)
+
+The R workflow above requires a method-specific dependency to be installed and configured: SpiecEasi from GitHub, Julia together with the FlashWeave package added to the system PATH, or beemStatic. The [MecoToolkit](https://mecotoolkit.com/) desktop app puts six algorithms -- Pearson, Spearman, SparCC, SpiecEasi, FlashWeave and beemStatic -- on a single page and ships the required runtimes, so no R installation or extra package configuration is needed.
+
+Default parameters are usable directly: an abundance threshold, correlation and p-value cutoffs, and p-value adjustment for the correlation-based methods. For Pearson, Spearman and SparCC the correlation matrix can be computed once and reused for subsequent network construction. The same module then provides module detection, node and edge property tables, topological attributes, Zi-Pi roles, sub-network extraction, several plotting engines and export to gexf, GraphML or RData. An optional parameter log writes the equivalent R code next to each result.
+
+Method choice still depends on the data and the question: correlation networks cannot remove indirect associations, SpiecEasi and FlashWeave infer conditional dependencies, and beemStatic returns a directed network but is sensitive to the number of features. A network is a hypothesis-generating result, not evidence of a biological interaction.
+
 ### Network comparison
 To compare different networks from trans_network class,
 please see the meconetcomp package chapter (https://chiliubio.github.io/microeco_tutorial/meconetcomp-package.html).
@@ -682,7 +693,7 @@ t1$cal_mantel_corr(use_env = "pH")
 t1$plot_mantel_corr()
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_nullmodel_mantel_corr.png")
 ```
 
@@ -720,7 +731,7 @@ g1 <- t2$plot_group_distance(add = "mean")
 g1 + geom_hline(yintercept = -2, linetype = 2) + geom_hline(yintercept = 2, linetype = 2)
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_nullmodel_betaNRI_one_dataset.png")
 ```
 
@@ -777,8 +788,7 @@ The fraction of all pairwise comparisons with |βNTI| < 2 and RCbray < -0.95 was
 The fraction of all pairwise comparisons with |βNTI| < 2 and |RCbray| < 0.95 estimates the influence of Drift acting alone.
 
 ```{r, echo = TRUE}
-# use betaNTI and rcbray to evaluate processes
-t1$cal_process(use_betamntd = TRUE, group = "Group")
+# use betaNTI and rcbray to evaluate processes across all samples
 t1$cal_process(use_betamntd = TRUE)
 # return t1$res_process
 ```
@@ -880,7 +890,7 @@ d1$cal_abund()
 t1 <- trans_classifier$new(dataset = d1, y.response = "genotype", x.predictors = "All")
 ```
 
-We silit the data into training and testing set.
+We split the data into training and testing set.
 
 ```{r, echo = TRUE, eval=FALSE}
 # generate train and test set
@@ -910,7 +920,7 @@ t1$cal_predict()
 t1$plot_confusionMatrix()
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_confusionMatrix_without_selection.png")
 ```
 
@@ -925,12 +935,12 @@ t1$plot_ROC(plot_group = "susceptible", color_values = "black")
 t1$plot_ROC(size = 0.5, alpha = 0.7)
 ```
 
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_ROC_without_selection.png")
 ```
 
 While building a machine learning model for microbiome data,
-the huge diversity of microbial community and/or associated relationships among taxa accross phylogeny can lead to a large number of unnecessary features,
+the huge diversity of microbial community and/or associated relationships among taxa across phylogeny can lead to a large number of unnecessary features,
 which can reduce the overall accuracy, increase the complexity and overfit of the model and decrease the generalization capability of the model.
 So, feature selection is one important step in building machine-learning model.
 Then, we attempt to use Boruta package [@Kursa_Feature_2010] to do feature selection.
@@ -955,10 +965,10 @@ t2$cal_ROC()
 t2$plot_ROC(size = 0.5, alpha = 0.7)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_confusionMatrix_with_selection.png")
 ```
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_ROC_with_selection.png")
 ```
 
@@ -967,7 +977,7 @@ To plot the Precision-Recall curve (PR curve), please make plot_type = "PR" in p
 ```{r, echo = TRUE, eval=FALSE}
 t2$plot_ROC(plot_type = "PR", size = 0.5, alpha = 0.7)
 ```
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_PR_with_selection.png")
 ```
 
@@ -977,7 +987,7 @@ To show the ROC curve or PR curve of the training result, please make input = "t
 t2$cal_ROC(input = "train")
 t2$plot_ROC(plot_type = "ROC", size = 0.5, alpha = 0.7)
 ```
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/plot_ROC_with_selection_training.png")
 ```
 
@@ -996,7 +1006,7 @@ t2$plot_feature_imp(show_sig_group = TRUE, coord_flip = FALSE, width = 0.6, add_
 t2$plot_feature_imp(show_sig_group = TRUE, coord_flip = TRUE, width = 0.6, add_sig = TRUE)
 # rf_sig_show = "MeanDecreaseGini": switch to MeanDecreaseGini
 t2$plot_feature_imp(show_sig_group = TRUE, rf_sig_show = "MeanDecreaseGini", coord_flip = TRUE, width = 0.6, add_sig = TRUE)
-# group_aggre = FALSE: donot aggregate features for each group
+# group_aggre = FALSE: do not aggregate features for each group
 t2$plot_feature_imp(show_sig_group = TRUE, rf_sig_show = "MeanDecreaseGini", coord_flip = TRUE, width = 0.6, add_sig = TRUE, group_aggre = FALSE)
 ```
 
@@ -1058,4 +1068,3 @@ t2$plot_cor()
 
 
 
- 

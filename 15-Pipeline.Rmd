@@ -51,12 +51,16 @@ data(otu_table_16S)
 data(taxonomy_table_16S)
 data(phylo_tree_16S)
 set.seed(123)
+# output directory used by the following pipeline
+test_dir <- "test_output"
+dir.create(test_dir, showWarnings = FALSE)
 
+# explicit thresholds: remove features with low relative abundance or low occurrence
 test <- microtable$
 	new(sample_table = sample_info_16S, otu_table = otu_table_16S, tax_table = taxonomy_table_16S, phylo_tree = phylo_tree_16S)$
 	filter_pollution(taxa = c("mitochondria", "chloroplast"))$
 	tidy_dataset()$
-	filter_taxa()
+	filter_taxa(rel_abund = 0.0001, freq = 0.1)
 
 test$sample_sums() %>% range
 
@@ -182,9 +186,9 @@ data(dataset)
 
 trans_func$
 	new(dataset)$
-	cal_spe_func(prok_database = "FAPROTAX")$
-	cal_spe_func_perc(abundance_weighted = FALSE)$
-	plot_spe_func_perc()
+	cal_func(prok_database = "FAPROTAX")$
+	cal_func_FR(abundance_weighted = FALSE)$
+	plot_func_FR()
 
 
 ```

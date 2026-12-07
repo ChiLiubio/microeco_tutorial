@@ -27,7 +27,7 @@ The BibTeX in LaTeX and markdown is:
 ```
  
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/meconetcomp.png")
 ```
 
@@ -103,7 +103,7 @@ soil_amp_network %<>% cal_module(undirected_method = "cluster_fast_greedy")
 
 ## Network topological attributes for all networks
 
-we extracted all the res_network_attr tables in the networks and merged them into one final table by using cal_network_attr function in meconetcomp package.
+We extracted all the res_network_attr tables in the networks and merged them into one final table by using cal_network_attr function in meconetcomp package.
 
 ```{r, echo = TRUE, eval = FALSE}
 tmp <- cal_network_attr(soil_amp_network)
@@ -238,7 +238,7 @@ tmp <- tmp[, -c(1:2)]
 # load ready-made abiotic factor and diversity table
 data(soil_measure_diversity)
 tmp1 <- trans_env$new(dataset = soil_amp, add_data = soil_measure_diversity)
-tmp1$cal_cor(use_data = "other", by_group = "Group", add_abund_table = tmp, cor_method = "spearman")
+tmp1$cal_cor(use_data = "other", by_group = "Group", add_abund_table = tmp, method = "spearman")
 # generate correlation heatmap
 g1 <- tmp1$plot_cor()
 ggsave("soil_amp_subnet_property.pdf", g1, width = 11, height = 5)
@@ -279,7 +279,7 @@ View(tmp$res_summary)
 tmp$plot(linewidth = 1)
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/meconetcomp_robustness.png")
 ```
 
@@ -297,7 +297,7 @@ t1$plot_scatterfit(x = "remove_ratio", y = "value", type = "cor", group = "Netwo
 t1$plot_scatterfit(x = tmp1$remove_ratio, y = tmp1$value, type = "cor", group = tmp1$Network)
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/meconetcomp_robustness_single.png")
 ```
 
@@ -309,7 +309,7 @@ knitr::include_graphics("Images/meconetcomp_robustness_single.png")
 
 From v0.4.0, the vulnerability of nodes can be calculated with the `vulnerability` function.
 The vulnerability of one node is defined as the efficiency of network after removing this targeted node [@Yuan_Climatewarm_2021].
-For the details, please swith to the help document.
+For the details, please switch to the help document.
 
 
 ```{r, echo = TRUE, eval = FALSE}

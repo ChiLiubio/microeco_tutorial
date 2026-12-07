@@ -99,7 +99,7 @@ t1$plot_alpha(measure = "Chao1", y_increase = 0.1)
 t1$plot_alpha(measure = "Chao1", add_sig_text_size = 6, add = "jitter", order_x_mean = TRUE)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_alpha_group_letter.png")
 ```
 
@@ -111,7 +111,7 @@ t1$plot_alpha(measure = "Chao1", shape = "Group")
 t1$plot_alpha(measure = "Chao1", shape = "Group", add = "jitter", y_start = 0.1, y_increase = 0.1)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_alpha_group_wilcox.png")
 ```
 
@@ -122,7 +122,7 @@ t1$res_diff %<>% base::subset(Significance != "ns")
 t1$plot_alpha(measure = "Chao1", add = "dotplot", xtext_size = 15)
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_alpha_wilcox_nons.png")
 ```
 
@@ -134,7 +134,7 @@ t1$cal_diff(method = "wilcox")
 t1$plot_alpha(measure = "Shannon")
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_alpha_wilcox_bygroup.png")
 ```
 
@@ -247,8 +247,8 @@ t1$plot_alpha(color_values = c("#053061", "white", "#A50026"), trans = "log10", 
 Beta diversity can be defined at different forms[@Tuomisto_diversity_2010] and can be explored with different ways[@Anderson_Navigating_2011].
 We encapsulate some commonly-used approaches in microbial ecology[@Ramette_Multivariate_2007].
 Note that the part of beta diversity related with environmental factors are placed into the trans_env class.
-The distance matrix in beta_diversity list of microtable object will be invoked for transformation and ploting using trans_beta class when needed.
-The analysis referred to the beta diversity in this class mainly include ordination, group distance, clustering and manova.
+The distance matrix in beta_diversity list of microtable object will be invoked for transformation and plotting using trans_beta class when needed.
+The analysis referred to the beta diversity in this class mainly includes ordination, group distance, clustering and manova.
 
 
 ### Example
@@ -259,7 +259,7 @@ PCA (principal component analysis), DCA (detrended correspondence analysis) and 
 ```{r, echo = TRUE, eval = TRUE}
 # create trans_beta object
 # For PCoA and NMDS, measure parameter must be provided.
-# measure parameter should be either one of names(mt_rarefied$beta_diversity) or a customized symmetric matrix
+# measure parameter should be either a name or index of names(mt_rarefied$beta_diversity) or a customized symmetric matrix
 t1 <- trans_beta$new(dataset = mt_rarefied, group = "Group", measure = "bray")
 ```
 
@@ -271,7 +271,7 @@ class(t1$res_ordination)
 t1$plot_ordination(plot_color = "Group", plot_shape = "Group", plot_type = c("point", "ellipse"))
 ```
 
-```{r, out.width = "650px", fig.align="center", echo = FALSE}
+```{r, out.width = "65%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_beta_ordination.png")
 ```
 
@@ -321,7 +321,7 @@ t1$cal_group_distance_diff(method = "wilcox")
 t1$plot_group_distance(add = "mean")
 ```
 
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_beta_group_distance_within.png")
 ```
 
@@ -334,7 +334,7 @@ t1$plot_group_distance(plot_type = "ggviolin", add = "mean_se")
 t1$plot_group_distance(add = "mean")
 ```
 
-```{r, out.width = "500px", fig.align="center", echo = FALSE}
+```{r, out.width = "50%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_beta_group_distance_between.png")
 ```
 
@@ -350,7 +350,7 @@ t1 <- trans_beta$new(dataset = tmp, group = "Group")
 t1$plot_clustering(group = "Type", replace_name = c("Type"))
 ```
 
-```{r, out.width = "550px", fig.align="center", echo = FALSE}
+```{r, out.width = "55%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/trans_beta_clustering.png")
 ```
 
@@ -454,7 +454,10 @@ flattens out once the sequencing depth is enough to cover most of the species in
 The class is a wrapper of two other classes: the rarefying is performed by the `norm` function of the 
 `trans_norm` class, and the alpha diversity is calculated by the `cal_alphadiv` function of the 
 `microtable` class, in which the measurements are computed by the vegan package [@Jari_vegan_2019].
-All the results shown in this section were checked with microeco v2.4.0.
+All the results shown in this section were checked with microeco v2.5.0.
+An earlier implementation of the same class is also available in the mecodev package
+(see the mecodev chapter). Since both packages export the name `trans_rarefy`, loading both
+will mask one of them; use `microeco::trans_rarefy` explicitly if both packages are loaded.
 
 
 ### Example
@@ -532,8 +535,9 @@ Some important details:
 
 * `depth = 0` is a special value: the data are not rarefied and all the diversity values are directly set 
   to 0, so it works as the common starting point of the curve.
-* The sample sums of the example data range from 10364 to 37374, so all the depths used here are available 
-  for every sample.
+* The sample sums of the example data range from 10364 to 37374, so the depths from 0 to 10000 are
+  available for every sample, while the depths 15000 and 20000 are larger than the sequencing depth of
+  part of the samples.
 * For a sample whose sequencing depth is smaller than the rarefying depth, the sample is removed by the 
   `norm` function, so it is absent at this depth and its curve stops earlier.
   In this example the numbers of retained samples are 90 at the depths 0-10000, 54 at 15000 and 25 at 
@@ -556,15 +560,15 @@ p3 <- t1$plot_rarefy(show_samplename = TRUE, color_values = rep("grey70", 100), 
 p3
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tcr_plot_rarefy_group.png")
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tcr_plot_rarefy_fitting.png")
 ```
 
-```{r, out.width = "600px", fig.align="center", echo = FALSE}
+```{r, out.width = "60%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tcr_plot_rarefy_samplename.png")
 ```
 
@@ -592,7 +596,7 @@ t1$plot_rarefy(color = "Group")
 t1$plot_rarefy(color = "Group", measure = "Shannon")
 ```
 
-```{r, out.width = "700px", fig.align="center", echo = FALSE}
+```{r, out.width = "70%", fig.align="center", echo = FALSE}
 knitr::include_graphics("Images/tcr_plot_rarefy_measures.png")
 ```
 
